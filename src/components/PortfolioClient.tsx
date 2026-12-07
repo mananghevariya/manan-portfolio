@@ -81,6 +81,7 @@ function LinkedInIcon({ className = "h-4 w-4" }: { className?: string }) {
 export default function PortfolioClient() {
   const [dark, setDark] = useState(true);
   const [copied, setCopied] = useState(false);
+  const [activeNav, setActiveNav] = useState<"home" | "work" | "about" | "contact">("home");
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
   const [formData, setFormData] = useState({
     name: "",
@@ -89,13 +90,15 @@ export default function PortfolioClient() {
     message: "",
   });
   const [formNotice, setFormNotice] = useState<string | null>(null);
+  const lenisRef = React.useRef<Lenis | null>(null);
 
   useEffect(() => {
     const lenis = new Lenis({
-      duration: 1.15,
+      duration: 1.35,
       smoothWheel: true,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
     });
+    lenisRef.current = lenis;
     let rafId = 0;
     function raf(time: number) {
       lenis.raf(time);
@@ -105,8 +108,28 @@ export default function PortfolioClient() {
     return () => {
       cancelAnimationFrame(rafId);
       lenis.destroy();
+      lenisRef.current = null;
     };
   }, []);
+
+  const scrollToSection = (
+    e: React.MouseEvent<HTMLAnchorElement>,
+    section: "home" | "work" | "about" | "contact"
+  ) => {
+    e.preventDefault();
+    setActiveNav(section);
+    const target = section === "home" ? 0 : `#${section}`;
+    if (lenisRef.current) {
+      lenisRef.current.scrollTo(target, {
+        duration: 1.4,
+        offset: section === "home" ? 0 : -80,
+      });
+    } else if (section === "home") {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    } else {
+      document.getElementById(section)?.scrollIntoView({ behavior: "smooth" });
+    }
+  };
 
   const handleCopyEmail = async () => {
     try {
@@ -160,6 +183,22 @@ export default function PortfolioClient() {
       <CursorAura dark={dark} />
       <LeftPixelRuler dark={dark} />
 
+      {/* FIXED FULL-WEBSITE BACKGROUND WATERMARK */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none fixed inset-0 z-0 flex items-center justify-center overflow-hidden select-none"
+      >
+        <motion.p
+          animate={{ opacity: [0.65, 1, 0.65] }}
+          transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
+          className={`font-editorial text-center text-[clamp(2.2rem,8.5vw,7.5rem)] leading-none font-bold tracking-tight whitespace-nowrap ${
+            dark ? "text-white/[0.032]" : "text-black/[0.038]"
+          }`}
+        >
+          MANAN GHEVARIYA
+        </motion.p>
+      </div>
+
       {/* CENTERED FLOATING PILL NAVBAR (Abhay Chopra + Sakshi Monogram) */}
       <header className="sticky top-4 z-40 flex flex-col items-center px-4">
         <nav
@@ -172,23 +211,35 @@ export default function PortfolioClient() {
         >
           <a
             href="#"
+            onClick={(e) => scrollToSection(e, "home")}
             title="Manan Ghevariya"
             className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-[#F2E05E] font-mono text-xs font-bold text-[#121212]"
           >
             M
           </a>
-          <a href="#" className="rounded-full px-3 py-1 text-xs font-medium lowercase transition hover:text-[#F2E05E]">
-            home
-          </a>
-          <a href="#work" className="rounded-full px-3 py-1 text-xs font-medium lowercase transition hover:text-[#F2E05E]">
-            work
-          </a>
-          <a href="#about" className="rounded-full px-3 py-1 text-xs font-medium lowercase transition hover:text-[#F2E05E]">
-            about
-          </a>
-          <a href="#contact" className="rounded-full px-3 py-1 text-xs font-medium lowercase transition hover:text-[#F2E05E]">
-            contact
-          </a>
+          {(["home", "work", "about", "contact"] as const).map((sec) => (
+            <a
+              key={sec}
+              href={sec === "home" ? "#" : `#${sec}`}
+              onClick={(e) => scrollToSection(e, sec)}
+              className={`relative rounded-full px-3 py-1 text-xs font-medium lowercase transition ${
+                activeNav === sec
+                  ? dark
+                    ? "text-[#121212]"
+                    : "text-[#121212]"
+                  : "hover:text-[#F2E05E]"
+              }`}
+            >
+              {activeNav === sec && (
+                <motion.span
+                  layoutId="activeNavPill"
+                  transition={{ type: "spring", stiffness: 360, damping: 28 }}
+                  className="absolute inset-0 -z-10 rounded-full bg-[#F2E05E]"
+                />
+              )}
+              {sec}
+            </a>
+          ))}
           <a
             href={PROFILE.resumePdfPath}
             download="Manan_Ghevariya_Resume_3Yrs.pdf"
@@ -205,6 +256,7 @@ export default function PortfolioClient() {
         {/* Attached Open-to-Work Sub-Strip */}
         <a
           href="#contact"
+          onClick={(e) => scrollToSection(e, "contact")}
           className={`mt-1.5 inline-flex items-center gap-2 rounded-full border px-3 py-0.5 text-[11px] font-medium backdrop-blur-md transition ${
             dark
               ? "border-white/10 bg-[#151515]/80 text-[#9A9A9A] hover:text-white"
@@ -308,6 +360,7 @@ export default function PortfolioClient() {
             <Magnetic>
               <a
                 href="#work"
+                onClick={(e) => scrollToSection(e, "work")}
                 className={`inline-flex items-center gap-2 rounded-full px-6 py-3 text-xs font-bold transition sm:text-sm ${
                   dark
                     ? "bg-white text-[#121212] hover:bg-[#F2E05E]"
