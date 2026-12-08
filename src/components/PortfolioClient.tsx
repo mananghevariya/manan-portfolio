@@ -200,10 +200,10 @@ export default function PortfolioClient() {
       </div>
 
       {/* CENTERED FLOATING PILL NAVBAR (Abhay Chopra + Sakshi Monogram) */}
-      <header className="sticky top-4 z-40 flex flex-col items-center px-4">
+      <header className="sticky top-4 z-40 flex flex-col items-center px-2 sm:px-4">
         <nav
           aria-label="Primary"
-          className={`flex items-center gap-1 rounded-full border px-2 py-1.5 backdrop-blur-xl sm:gap-2 sm:px-3 ${
+          className={`flex max-w-full flex-nowrap items-center gap-0.5 rounded-full border px-1.5 py-1.5 backdrop-blur-xl sm:gap-2 sm:px-3 ${
             dark
               ? "border-white/15 bg-[#181818]/85 text-zinc-300 shadow-2xl shadow-black/60"
               : "border-black/10 bg-white/85 text-neutral-700 shadow-lg"
@@ -213,7 +213,7 @@ export default function PortfolioClient() {
             href="#"
             onClick={(e) => scrollToSection(e, "home")}
             title="Manan Ghevariya"
-            className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-[#F2E05E] font-mono text-xs font-bold text-[#121212]"
+            className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#F2E05E] font-mono text-xs font-bold text-[#121212]"
           >
             M
           </a>
@@ -222,11 +222,9 @@ export default function PortfolioClient() {
               key={sec}
               href={sec === "home" ? "#" : `#${sec}`}
               onClick={(e) => scrollToSection(e, sec)}
-              className={`relative rounded-full px-3 py-1 text-xs font-medium lowercase transition ${
+              className={`relative shrink-0 whitespace-nowrap rounded-full px-2 py-1 text-[11px] font-medium lowercase transition sm:px-3 sm:text-xs ${
                 activeNav === sec
-                  ? dark
-                    ? "text-[#121212]"
-                    : "text-[#121212]"
+                  ? "text-[#121212]"
                   : "hover:text-[#F2E05E]"
               }`}
             >
@@ -243,13 +241,14 @@ export default function PortfolioClient() {
           <a
             href={PROFILE.resumePdfPath}
             download="Manan_Ghevariya_Resume_3Yrs.pdf"
-            className={`inline-flex items-center gap-1 rounded-full px-3 py-1 text-xs font-semibold lowercase transition ${
+            className={`inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full px-2.5 py-1 text-[11px] font-semibold lowercase transition sm:px-3 sm:text-xs ${
               dark
                 ? "bg-white text-[#121212] hover:bg-[#F2E05E]"
                 : "bg-[#121212] text-white hover:bg-[#F2E05E] hover:text-[#121212]"
             }`}
           >
-            resume ↗
+            <span>resume</span>
+            <span aria-hidden="true">↗</span>
           </a>
         </nav>
 

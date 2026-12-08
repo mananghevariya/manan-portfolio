@@ -41,7 +41,7 @@ export const PROFILE = {
     "https://wa.me/919016349587?text=Hi%20Manan%2C%20I%20saw%20your%20online%20resume%20and%20would%20like%20to%20connect.",
   resumePdfPath: "/Manan_Ghevariya_Resume_3Yrs.pdf",
   summary:
-    "Frontend & Full-Stack Engineer with 3 years of hands-on experience building fast, production-ready web applications using React.js, Next.js, TypeScript, and the MERN stack. Experienced in architecting role-based admin dashboards, payment-integrated platforms, real-time A4/PDF billing systems, and AI-powered chatbots & workflow automations.",
+    "Results-driven Frontend & Full-Stack Engineer with 3+ years of experience building SEO-optimized, high-converting web applications, SaaS dashboards, and e-commerce platforms using React.js, Next.js (SSR/SSG), TypeScript, and the MERN stack. Proven track record of improving Core Web Vitals, integrating Razorpay/Stripe/UPI payments, and shipping AI RAG chatbots & workflow automations.",
   links: {
     github: "https://github.com/mananghevariya",
     linkedin: "https://www.linkedin.com/in/manan-ghevariya",
@@ -69,21 +69,21 @@ export const EXPERIENCE: ExperienceItem[] = [
     location: "Surat, India",
     period: "Aug 2025 – Present",
     highlights: [
-      "Developed and maintained core React.js and Next.js frontend architectures for production client applications under tight deadlines.",
-      "Engineered role-based admin portals, interactive multi-step form wizards, and real-time data visualization dashboards.",
-      "Managed global state and client-side caching with Redux Toolkit and RTK Query, including optimistic UI updates.",
-      "Collaborated with backend teams on REST API integration, Postman testing, code reviews, and cross-browser UI optimization.",
+      "Architected and shipped scalable React.js and Next.js client applications with SSR/SSG and technical SEO, improving page load speed and Core Web Vitals.",
+      "Engineered role-based admin portals (RBAC), interactive multi-step validation wizards, and real-time analytics dashboards with TypeScript and Recharts.",
+      "Reduced redundant API calls and improved UI responsiveness using Redux Toolkit, RTK Query automated caching, and optimistic updates.",
+      "Partnered with backend engineers on RESTful API contracts, Postman test suites, code reviews, and cross-browser responsive fixes.",
     ],
   },
   {
-    role: "Frontend & Web Engineer (Contract / Freelance)",
+    role: "Full-Stack & Web Engineer (Contract / Freelance)",
     company: "Independent Clients",
     location: "Remote",
     period: "Jan 2024 – Jul 2025",
     highlights: [
-      "Delivered custom web applications, landing pages, and full-stack modules for early-stage products and business clients.",
-      "Focused on mobile-first responsiveness, Tailwind CSS design systems, and Core Web Vitals performance optimization.",
-      "Architected and deployed full-stack apps with JWT authentication, Razorpay/Stripe payment gateways, and Vercel hosting.",
+      "Delivered end-to-end business websites, SaaS MVPs, and custom web applications for global and Indian clients using Next.js, React, Node.js, and MongoDB.",
+      "Built conversion-focused landing pages and reusable TypeScript component libraries, cutting duplicate UI code by ~35% across client deliverables.",
+      "Implemented secure JWT authentication, Razorpay/Stripe payment checkout with webhook verification, and zero-downtime Vercel deployments.",
     ],
   },
 ];

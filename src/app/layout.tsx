@@ -25,9 +25,35 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Manan Ghevariya — Frontend & Full-Stack Engineer",
+  title: "Manan Ghevariya — Frontend & Full-Stack Engineer | React, Next.js, AI",
   description:
-    "Portfolio & online resume of Manan Ghevariya — Frontend & Full-Stack Engineer building scalable React, Next.js, MERN, and AI-powered web products.",
+    "Hire Manan Ghevariya — Frontend & Full-Stack Engineer (3+ yrs) building SEO-optimized Next.js websites, MERN SaaS dashboards, Razorpay/Stripe platforms, and AI RAG chatbots.",
+  keywords: [
+    "Manan Ghevariya",
+    "Frontend Developer India",
+    "Full-Stack Engineer",
+    "React.js Developer",
+    "Next.js Developer",
+    "MERN Stack Developer",
+    "TypeScript Developer",
+    "Freelance Web Developer Surat",
+    "AI Chatbot Developer",
+    "SaaS Dashboard Developer",
+  ],
+  authors: [{ name: "Manan Ghevariya" }],
+  openGraph: {
+    title: "Manan Ghevariya — Frontend & Full-Stack Engineer",
+    description:
+      "3+ years building fast, SEO-friendly Next.js websites, SaaS billing dashboards, e-commerce platforms, and AI RAG chatbots.",
+    type: "website",
+    url: "https://manan-portfolio-umber-beta.vercel.app",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Manan Ghevariya — Frontend & Full-Stack Engineer",
+    description:
+      "React.js, Next.js, TypeScript, MERN Stack & AI Automation Engineer.",
+  },
 };
 
 export default function RootLayout({
