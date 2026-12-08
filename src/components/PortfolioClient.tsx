@@ -112,6 +112,29 @@ export default function PortfolioClient() {
     };
   }, []);
 
+  useEffect(() => {
+    if (!selectedProject) {
+      document.body.style.overflow = "";
+      lenisRef.current?.start();
+      return;
+    }
+
+    document.body.style.overflow = "hidden";
+    lenisRef.current?.stop();
+
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setSelectedProject(null);
+      }
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => {
+      window.removeEventListener("keydown", handleKeyDown);
+      document.body.style.overflow = "";
+      lenisRef.current?.start();
+    };
+  }, [selectedProject]);
+
   const scrollToSection = (
     e: React.MouseEvent<HTMLAnchorElement>,
     section: "home" | "work" | "about" | "contact"
@@ -870,15 +893,17 @@ export default function PortfolioClient() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
+            data-lenis-prevent
             onClick={() => setSelectedProject(null)}
-            className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 px-4 backdrop-blur-sm"
+            className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto overscroll-contain bg-black/75 p-4 backdrop-blur-sm"
           >
             <motion.div
               initial={{ opacity: 0, scale: 0.95, y: 12 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.95, y: 12 }}
+              data-lenis-prevent
               onClick={(e) => e.stopPropagation()}
-              className={`w-full max-w-xl rounded-[24px] border p-6 shadow-2xl sm:p-8 ${
+              className={`my-auto max-h-[88dvh] w-full max-w-xl overflow-y-auto overscroll-contain rounded-[24px] border p-5 shadow-2xl sm:p-8 ${
                 dark ? "border-[#2A2A2A] bg-[#181818] text-white" : "border-black/10 bg-white text-black"
               }`}
             >
