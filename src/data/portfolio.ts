@@ -34,14 +34,14 @@ export const PROFILE = {
   title: "Frontend & Full-Stack Engineer",
   tagline: "React.js • Next.js • TypeScript • MERN Stack • AI Automation",
   location: "Surat, Gujarat, India",
-  availability: "Available Immediately · Remote, Hybrid & On-site",
+  availability: "Open to Full-Time Roles & Freelance Projects",
   email: "mananghevariya29@gmail.com",
   phone: "+91 9016349587",
   whatsappUrl:
     "https://wa.me/919016349587?text=Hi%20Manan%2C%20I%20saw%20your%20online%20resume%20and%20would%20like%20to%20connect.",
   resumePdfPath: "/Manan_Ghevariya_Resume_3Yrs.pdf",
   summary:
-    "Results-driven Frontend & Full-Stack Engineer with 3+ years of experience building SEO-optimized, high-converting web applications, SaaS dashboards, and e-commerce platforms using React.js, Next.js (SSR/SSG), TypeScript, and the MERN stack. Proven track record of improving Core Web Vitals, integrating Razorpay/Stripe/UPI payments, and shipping AI RAG chatbots & workflow automations.",
+    "Results-driven Frontend & Full-Stack Engineer with 2.5+ years of experience building SEO-optimized, high-converting web applications, SaaS dashboards, and e-commerce platforms using React.js, Next.js (SSR/SSG), TypeScript, and the MERN stack. Proven track record of improving Core Web Vitals, integrating Razorpay/Stripe/UPI payments, and shipping AI RAG chatbots & workflow automations.",
   links: {
     github: "https://github.com/mananghevariya",
     linkedin: "https://www.linkedin.com/in/manan-ghevariya",
@@ -49,7 +49,7 @@ export const PROFILE = {
     refrens: "https://www.refrens.com/app/manan-ghevariya/profile",
   },
   stats: [
-    { label: "Experience", value: "3+ Years" },
+    { label: "Experience", value: "2.5+ Years" },
     { label: "Production Apps", value: "4+ Live" },
     { label: "GST Engine Tests", value: "17 Passing" },
     { label: "AI & Automation", value: "RAG + Bots" },
@@ -58,7 +58,6 @@ export const PROFILE = {
     degree: "B.Tech in Information Technology",
     institution: "RK University, Rajkot",
     period: "2022 – 2026",
-    score: "CGPA: 6.7",
   },
 };
 
@@ -101,7 +100,7 @@ export const PROJECTS: ProjectItem[] = [
       "Implemented JWT authentication, Cloudinary media uploads, Nodemailer confirmations, and Recharts organizer analytics.",
     ],
     liveUrl: "https://event-sphere-khaki.vercel.app",
-    githubUrl: "https://github.com/mananghevariya",
+    githubUrl: "https://github.com/mananghevariya/EventSphere",
   },
   {
     title: "GST Invoice & Billing SaaS Platform",
@@ -114,7 +113,7 @@ export const PROJECTS: ProjectItem[] = [
       "Built a precision CGST/SGST/IGST calculation engine with paise-anchored rounding verified by 17 Vitest unit tests.",
       "Added dynamic UPI QR codes, Indian currency amount-in-words, 1-click WhatsApp sharing, PDF/print export, and catalogs.",
     ],
-    githubUrl: "https://github.com/mananghevariya",
+    githubUrl: "https://github.com/mananghevariya/gst-invoice-app",
   },
   {
     title: "DocChat AI – Multi-Document RAG Chat App",
@@ -139,7 +138,6 @@ export const PROJECTS: ProjectItem[] = [
     highlights: [
       "Engineered secure JWT role-based workflows, responsive ShadCN UI components, and transparent member ledger reporting.",
     ],
-    githubUrl: "https://github.com/mananghevariya",
   },
 ];
 

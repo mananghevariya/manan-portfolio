@@ -236,6 +236,7 @@ export default function PortfolioClient() {
             href="#"
             onClick={(e) => scrollToSection(e, "home")}
             title="Manan Ghevariya"
+            aria-label="Manan Ghevariya Home"
             className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#F2E05E] font-mono text-xs font-bold text-[#121212]"
           >
             M
@@ -364,7 +365,7 @@ export default function PortfolioClient() {
           <p className={`mt-6 max-w-2xl text-sm leading-relaxed sm:text-base ${mutedText}`}>
             Frontend &amp; Full-Stack Engineer with{" "}
             <span className={dark ? "font-semibold text-white" : "font-semibold text-black"}>
-              3+ years of experience
+              2.5+ years of experience
             </span>{" "}
             shipping{" "}
             <span className={dark ? "font-semibold text-white" : "font-semibold text-black"}>
@@ -408,6 +409,7 @@ export default function PortfolioClient() {
               <button
                 type="button"
                 onClick={handleCopyEmail}
+                aria-label="Copy email address"
                 className={`inline-flex items-center gap-2 rounded-full border px-5 py-3 font-mono text-xs transition ${cardSurface}`}
               >
                 {copied ? (
@@ -618,9 +620,6 @@ export default function PortfolioClient() {
               <div className="flex items-center gap-2">
                 <span className={`rounded-full border px-3 py-1 font-mono text-xs ${subSurface}`}>
                   {PROFILE.education.period}
-                </span>
-                <span className="rounded-full bg-[#F2E05E] px-3 py-1 font-mono text-xs font-bold text-[#121212]">
-                  {PROFILE.education.score}
                 </span>
               </div>
             </div>
@@ -862,6 +861,7 @@ export default function PortfolioClient() {
       <button
         type="button"
         onClick={() => setDark((prev) => !prev)}
+        aria-label={dark ? "Switch to light mode" : "Switch to dark mode"}
         className={`fixed bottom-5 left-5 z-40 inline-flex items-center gap-2 rounded-full border px-3.5 py-2 font-mono text-xs font-medium backdrop-blur-md transition ${
           dark
             ? "border-white/15 bg-[#1A1A1A]/90 text-zinc-200 hover:border-[#F2E05E]"
@@ -922,6 +922,7 @@ export default function PortfolioClient() {
                 <button
                   type="button"
                   onClick={() => setSelectedProject(null)}
+                  aria-label="Close project details modal"
                   className={`rounded-full border p-2 ${subSurface}`}
                 >
                   <X className="h-4 w-4" />
