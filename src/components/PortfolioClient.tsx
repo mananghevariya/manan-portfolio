@@ -83,6 +83,7 @@ export default function PortfolioClient() {
   const [copied, setCopied] = useState(false);
   const [activeNav, setActiveNav] = useState<"home" | "work" | "about" | "contact">("home");
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
+  const [photoOpen, setPhotoOpen] = useState(false);
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -113,7 +114,8 @@ export default function PortfolioClient() {
   }, []);
 
   useEffect(() => {
-    if (!selectedProject) {
+    const isModalOpen = Boolean(selectedProject || photoOpen);
+    if (!isModalOpen) {
       document.body.style.overflow = "";
       lenisRef.current?.start();
       return;
@@ -125,6 +127,7 @@ export default function PortfolioClient() {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
         setSelectedProject(null);
+        setPhotoOpen(false);
       }
     };
     window.addEventListener("keydown", handleKeyDown);
@@ -133,7 +136,7 @@ export default function PortfolioClient() {
       document.body.style.overflow = "";
       lenisRef.current?.start();
     };
-  }, [selectedProject]);
+  }, [selectedProject, photoOpen]);
 
   const scrollToSection = (
     e: React.MouseEvent<HTMLAnchorElement>,
@@ -327,10 +330,14 @@ export default function PortfolioClient() {
               </svg>
             </motion.div>
 
-            <motion.div
+            <motion.button
+              type="button"
+              onClick={() => setPhotoOpen(true)}
+              aria-label="View profile photo"
               whileHover={{ scale: 1.04 }}
+              whileTap={{ scale: 0.98 }}
               transition={{ type: "spring", stiffness: 260, damping: 18 }}
-              className={`h-28 w-28 overflow-hidden rounded-full border-2 shadow-xl sm:h-32 sm:w-32 ${
+              className={`h-28 w-28 cursor-zoom-in overflow-hidden rounded-full border-2 shadow-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F2E05E] sm:h-32 sm:w-32 ${
                 dark
                   ? "border-[#F2E05E]/70 bg-[#1A1A1A] shadow-[#F2E05E]/10"
                   : "border-black/15 bg-white shadow-black/10"
@@ -345,7 +352,7 @@ export default function PortfolioClient() {
                 decoding="async"
                 className="h-full w-full object-cover object-center"
               />
-            </motion.div>
+            </motion.button>
           </div>
 
           <p className="font-handwriting mb-2 text-2xl font-bold text-[#F2E05E] sm:hidden">
@@ -974,6 +981,53 @@ export default function PortfolioClient() {
                     GitHub
                   </a>
                 )}
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      {/* PROFILE PHOTO LIGHTBOX MODAL */}
+      <AnimatePresence>
+        {photoOpen && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            data-lenis-prevent
+            onClick={() => setPhotoOpen(false)}
+            className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto overscroll-contain bg-black/80 p-4 backdrop-blur-md"
+          >
+            <motion.div
+              initial={{ opacity: 0, scale: 0.92, y: 10 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.92, y: 10 }}
+              data-lenis-prevent
+              onClick={(e) => e.stopPropagation()}
+              className={`relative my-auto w-full max-w-md overflow-hidden rounded-3xl border p-3 shadow-2xl ${
+                dark ? "border-[#2A2A2A] bg-[#181818]" : "border-black/10 bg-white"
+              }`}
+            >
+              <button
+                type="button"
+                onClick={() => setPhotoOpen(false)}
+                aria-label="Close profile photo"
+                className="absolute top-5 right-5 z-10 rounded-full border border-white/20 bg-black/60 p-2 text-white backdrop-blur-sm transition hover:bg-[#F2E05E] hover:text-[#121212]"
+              >
+                <X className="h-4 w-4" />
+              </button>
+              <img
+                src="/profile.jpg"
+                alt="Manan Ghevariya — Frontend & Full-Stack Engineer"
+                className="max-h-[78dvh] w-full rounded-2xl object-cover"
+              />
+              <div className="px-2 pt-3 pb-1 text-center">
+                <p className={`font-editorial text-lg font-medium ${dark ? "text-white" : "text-black"}`}>
+                  {PROFILE.name}
+                </p>
+                <p className="font-mono text-xs text-[#F2E05E]">
+                  {PROFILE.title} · {PROFILE.location}
+                </p>
               </div>
             </motion.div>
           </motion.div>
