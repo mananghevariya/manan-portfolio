@@ -59,7 +59,7 @@ const MARQUEE_ROW_2 = [
   { label: "Automation", highlight: "Webhooks & AI Workflows" },
   { label: "EventSphere", highlight: "Live QR + PDFKit Tickets" },
   { label: "DocChat AI", highlight: "Multi-PDF Citations" },
-  { label: "Availability", highlight: "Immediate / Remote OK" },
+  { label: "Availability", highlight: "Full-Time & Freelance" },
 ];
 
 function GitHubIcon({ className = "h-4 w-4" }: { className?: string }) {
@@ -330,17 +330,21 @@ export default function PortfolioClient() {
             <motion.div
               whileHover={{ scale: 1.04 }}
               transition={{ type: "spring", stiffness: 260, damping: 18 }}
-              title="Drop profile.jpg into /public to replace this placeholder"
-              className={`flex h-28 w-28 flex-col items-center justify-center rounded-full border-2 border-dashed sm:h-32 sm:w-32 ${
+              className={`h-28 w-28 overflow-hidden rounded-full border-2 shadow-xl sm:h-32 sm:w-32 ${
                 dark
-                  ? "border-[#F2E05E]/50 bg-[#1A1A1A]"
-                  : "border-neutral-400 bg-white"
+                  ? "border-[#F2E05E]/70 bg-[#1A1A1A] shadow-[#F2E05E]/10"
+                  : "border-black/15 bg-white shadow-black/10"
               }`}
             >
-              <User className="h-10 w-10 text-[#F2E05E]" />
-              <span className={`mt-1 font-mono text-[9px] uppercase tracking-widest ${mutedText}`}>
-                Photo Slot
-              </span>
+              <img
+                src="/profile.jpg"
+                alt="Manan Ghevariya — Frontend & Full-Stack Engineer"
+                width={128}
+                height={128}
+                loading="eager"
+                decoding="async"
+                className="h-full w-full object-cover object-center"
+              />
             </motion.div>
           </div>
 

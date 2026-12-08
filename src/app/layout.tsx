@@ -71,6 +71,7 @@ export default function RootLayout({
     name: "Manan Ghevariya",
     jobTitle: "Frontend & Full-Stack Engineer",
     url: "https://manan-portfolio-umber-beta.vercel.app",
+    image: "https://manan-portfolio-umber-beta.vercel.app/profile.jpg",
     email: "mailto:mananghevariya29@gmail.com",
     address: {
       "@type": "PostalAddress",
